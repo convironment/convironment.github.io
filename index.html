@@ -57,6 +57,7 @@ p{margin:0 0 14px}a{color:inherit}
     <nav aria-label="Main"><ul>
       <li><a href="#courses">Courses</a></li>
       <li><a href="#modeling">Air Dispersion Modeling</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#apps">Apps</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -84,7 +85,7 @@ p{margin:0 0 14px}a{color:inherit}
 <section class="hero" id="top">
   <div class="wrap">
     <h1>Air quality training and dispersion modeling</h1>
-    <p class="lead">Convironment LLC helps air quality professionals understand industrial emissions, evaluate pollution controls, and assess how emissions disperse downwind. Explore our instructor-led courses, read about our wastewater odor modeling work, or inquire about CivilQuest.</p>
+    <p class="lead">Convironment LLC helps air quality professionals understand industrial emissions, evaluate pollution controls, and assess how emissions disperse downwind. Explore our instructor-led courses, read about our modeling, permitting, and engine certification projects, or inquire about CivilQuest.</p>
     <div class="cta">
       <a class="btn solid" href="#contact" data-inq="Request a course">Request training</a>
       <a class="btn" href="#contact" data-inq="Discuss a modeling project">Discuss a modeling project</a>
@@ -120,6 +121,12 @@ p{margin:0 0 14px}a{color:inherit}
 .days b{color:var(--hot);white-space:nowrap}
 .course .meta a{color:var(--ink);font-weight:600}
 .course .meta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.also{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.also article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px}
+.also h4{font:700 18px/1.2 Archivo,sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+.also p{font-size:15.5px;color:var(--mute)}
+@media(max-width:1000px){.also{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.also{grid-template-columns:minmax(0,1fr)}}
 .ask{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:24px clamp(20px,3vw,34px);border-radius:18px;background:var(--sky);color:#fff}
 .ask p{margin:0;max-width:70ch}
 .ask .btn{color:#fff}
@@ -128,7 +135,7 @@ p{margin:0 0 14px}a{color:inherit}
 <section class="band" id="courses">
   <div class="wrap">
     <h2>Courses</h2>
-    <p class="lead" style="margin-top:12px">Instructor-led training on volatile organic compounds, from where they come from to the equipment that controls them. Delivered online or in person.</p>
+    <p class="lead" style="margin-top:12px">Instructor-led training for air agency staff, built on U.S. EPA Air Pollution Training Institute (APTI) courses. Delivered online or in person.</p>
     <div class="courses">
       <article class="course">
         <div class="code"><span class="tag">TOXC 331</span><span class="tag alt">Four days</span><span class="tag alt">Formerly APTI 482</span></div>
@@ -141,7 +148,7 @@ p{margin:0 0 14px}a{color:inherit}
           <li><b>Day 3</b><span>Graphic arts processes, coating problem solving, the petroleum industry, refining, product storage and distribution</span></li>
           <li><b>Day 4</b><span>Degreasing, dry cleaning, liquid asphalt, VOC control, post-test and course evaluation</span></li>
         </ol>
-        <p class="meta">Designed for air agency staff.</p>
+        <p class="meta">Designed for air agency staff. Also delivered as APTI 482.</p>
       </article>
       <article class="course">
         <div class="code"><span class="tag">PERM 140</span><span class="tag alt">One day</span><span class="tag alt">Formerly NACT 284</span></div>
@@ -150,6 +157,13 @@ p{margin:0 0 14px}a{color:inherit}
         <p>Participants examine how operating conditions, monitoring data, and maintenance affect control performance.</p>
         <p class="meta">For engineers, operators, inspectors, and air program staff. Delivered online for LADCO on August 20, 2026. <a href="https://www.ladco.org/training-voc-control-devices-online/">Course listing (LADCO)</a></p>
       </article>
+    </div>
+    <h3 style="margin:40px 0 16px">Also taught</h3>
+    <div class="also">
+      <article><div class="code"><span class="tag">APTI 400</span><span class="tag alt">Three days</span></div><h4>Introduction to Hazardous Air Pollutants</h4><p>The history and regulation of air toxics, emission inventories, risk assessment, dispersion and exposure, monitoring, source sampling, and controls for stationary sources.</p></article>
+      <article><div class="code"><span class="tag">APTI 444</span><span class="tag alt">Three days</span></div><h4>Air Pollution Field Enforcement</h4><p>The enforcement process, EPA's compliance monitoring strategy, on-site and off-site inspections, report writing, optical gas imaging, and evidence and courtroom procedures.</p></article>
+      <article><div class="code"><span class="tag">APTI 446</span><span class="tag alt">Two days</span></div><h4>Inspection Procedures and Safety</h4><p>Hazards agency inspectors meet at process operations, control equipment, and source test observations, and the procedures that keep inspections safe.</p></article>
+      <article><div class="code"><span class="tag">PERM 247</span><span class="tag alt">Online</span></div><h4>Control of Gaseous Emissions</h4><p>Control technologies for gaseous air pollutants, taught online for state and local agency staff.</p></article>
     </div>
     <div class="ask">
       <p><strong>Request training.</strong> Tell us which course interests you, who will attend, the approximate group size, and your preferred dates and format.</p>
@@ -160,7 +174,7 @@ p{margin:0 0 14px}a{color:inherit}
 
 <style>
 .record{background:var(--panel);border-block:1px solid var(--line)}
-.rgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px clamp(24px,4vw,56px);align-items:end;margin-bottom:28px}
 .big{font:800 clamp(64px,9vw,112px)/1 Archivo,sans-serif;letter-spacing:-.04em;color:var(--sky)}
 :root[data-theme=dark] .big{color:var(--sky2)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--sky2)}}
@@ -169,27 +183,29 @@ table{width:100%;border-collapse:collapse;font-size:16px}
 th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:0 10px 10px;border-bottom:2px solid var(--ink)}
 td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;width:3.5em}
-.barc{width:38%}
+.barc{width:16%}
 .bar{height:14px;border-radius:7px;background:var(--hot)}
 .note{margin-top:18px;font-size:16px;color:var(--mute)}
-@media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}.barc{display:none}}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}.barc{display:none}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:10px 6px}}
 </style>
 <section class="band record" aria-labelledby="rec-h">
   <div class="wrap rgrid">
     <div>
-      <div class="big">124</div>
-      <h2 id="rec-h">participant attendances across four TOXC 331 offerings</h2>
-      <p class="lead">Delivered for the Lake Michigan Air Directors Consortium (LADCO) to government air agency audiences, both virtually and in person.</p>
+      <div class="big">12</div>
+      <h2 id="rec-h">course offerings for four regional air agency associations since 2016</h2>
     </div>
+    <p class="lead">Taught for Metro 4/SESARM, CenSARA, LADCO, and WESTAR to state and local air agency staff, in person across five states and online. The four VOC course offerings with recorded rosters drew 124 participant attendances.</p>
+  </div>
+  <div class="wrap">
     <div>
       <div class="scroll" style="overflow-x:auto">
         <table>
-          <thead><tr><th>Offering</th><th>Course</th><th>Format</th><th class="barc" aria-hidden="true"></th><th style="text-align:right">Participants</th></tr></thead>
+          <thead><tr><th>Date</th><th>Course</th><th>Host</th><th>Location</th><th class="barc" aria-hidden="true"></th><th style="text-align:right">Participants</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
-      <p class="note">All offerings hosted by LADCO. Public record: <a href="https://www.ladco.org/training-voc-control-devices-online/">PERM 140 listing, August 2026</a>.</p>
+      <p class="note">Metro 4/SESARM: Southeastern States Air Resource Managers. CenSARA: Central States Air Resource Agencies. LADCO: Lake Michigan Air Directors Consortium. WESTAR: Western States Air Resources Council. Public record: <a href="https://www.ladco.org/training-voc-control-devices-online/">PERM 140 listing, August 2026</a>.</p>
     </div>
   </div>
 </section>
@@ -258,6 +274,49 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;width:3.
       </div>
       <figcaption class="small">Illustration only. It does not show results from a client study.</figcaption>
     </figure>
+  </div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.proj{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,32px);background:var(--bg);display:flex;flex-direction:column}
+.proj h3{margin:14px 0 12px}
+.proj ul{margin:4px 0 16px;padding-left:20px}
+.proj li{margin-bottom:4px}
+.out{margin-top:auto;padding:14px 16px;border-radius:12px;background:var(--panel);border-left:0;font-size:16px}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <h2>Permitting and compliance projects</h2>
+    <p class="lead" style="margin-top:12px">Beyond training and modeling, Convironment builds tools for regulators and guides manufacturers through emission requirements.</p>
+    <div class="pgrid">
+      <article class="proj">
+        <div class="code"><span class="tag">2017–2018</span><span class="tag alt">Nebraska Department of Environmental Quality</span></div>
+        <h3>Permit-writing tools for a state air agency</h3>
+        <p>Convironment developed universal potential-to-emit calculation spreadsheets for permit writers, industry, and consultants. Each workbook asks users a short series of questions about the facility, runs locked calculations, and produces emission tables for criteria pollutants, hazardous air pollutants, and greenhouse gases, for construction or operating permits at new or existing facilities.</p>
+        <ul>
+          <li>Dry-mill ethanol plants</li>
+          <li>Grain elevators</li>
+          <li>External combustion units</li>
+          <li>Dryers, storage piles, tanks, haul roads, and cooling towers</li>
+          <li>Review of general permits, calculation sheets, and fact sheets for small animal incinerators and surface coating operations</li>
+        </ul>
+        <p class="out">Built to help the agency shorten permit review and issue general permits faster.</p>
+      </article>
+      <article class="proj">
+        <div class="code"><span class="tag">2017–2019, 2022–2023</span><span class="tag alt">Orthman Energy</span></div>
+        <h3>EPA emission certification for ethanol-fueled engines</h3>
+        <p>Convironment guided an engine manufacturer through certification of large spark-ignition engines under 40 CFR Part 1048, with testing under Part 1065.</p>
+        <ul>
+          <li>Interpreted the certification requirements for the engines and their applications</li>
+          <li>Developed emission and fuel testing plans and communicated them to EPA and CARB</li>
+          <li>Obtained testing quotes and coordinated laboratory testing, including alcohol and carbonyl sampling</li>
+          <li>Prepared and submitted the certification applications</li>
+        </ul>
+        <p class="out"><strong>Result:</strong> EPA issued certificates in September 2019 for two 6.8-liter ethanol engine families, at 9:1 and 12:1 compression, used in irrigation. In 2022–2023 Convironment prepared the exhaust emission testing protocol for a new engine running on E85 and E97 fuels.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -367,9 +426,9 @@ footer a{color:#e9f1f6;text-decoration:none}
 
 <script>
 {
-  const rows=[["December 2022","TOXC 331","Virtual",44],["May–June 2023","TOXC 331","Louisville, Kentucky, in person",17],["February 2024","TOXC 331","Virtual",25],["May–June 2025","TOXC 331","Virtual",38],["August 20, 2026","PERM 140","Online",null]];
-  const max=Math.max(...rows.map(r=>r[3]||0));
-  document.getElementById('rows').innerHTML=rows.map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td style="white-space:nowrap;font-weight:600">${r[1]}</td><td>${r[2]}</td><td class="barc" aria-hidden="true">${r[3]?`<div class="bar" style="width:${r[3]/max*100}%"></div>`:''}</td><td class="n">${r[3]??'–'}</td></tr>`).join('');
+  const rows=[["Aug 9–11, 2016","APTI 400","Metro 4/SESARM","Pearl, Mississippi",null],["May 9–11, 2017","APTI 444","Metro 4/SESARM","Murfreesboro, Tennessee",null],["Jun 6–7, 2018","APTI 446","CenSARA","Jefferson City, Missouri",null],["Dec 4–6, 2018","APTI 400","Metro 4/SESARM","Frankfort, Kentucky",null],["Apr 9–11, 2019","APTI 400","Metro 4/SESARM","Atlanta, Georgia",null],["Dec 2022","APTI 482","Metro 4/SESARM","Virtual",44],["May–Jun 2023","APTI 482","Metro 4/SESARM","Louisville, Kentucky",17],["Feb 2024","TOXC 331","LADCO","Virtual",25],["2025","PERM 247","Metro 4/SESARM","Online",null],["May–Jun 2025","TOXC 331","LADCO","Virtual",38],["Jun 9–12, 2026","APTI 482","WESTAR","Virtual",null],["Aug 20, 2026","PERM 140","LADCO","Online",null]];
+  const max=Math.max(...rows.map(r=>r[4]||0));
+  document.getElementById('rows').innerHTML=rows.map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td style="white-space:nowrap;font-weight:600">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="barc" aria-hidden="true">${r[4]?`<div class="bar" style="width:${r[4]/max*100}%"></div>`:''}</td><td class="n">${r[4]??'–'}</td></tr>`).join('');
 
   const pl=document.getElementById('plume');let p='';
   for(let i=0;i<20;i++){const cx=246+i*50,cy=118-i*3.2+Math.sin(i*1.3)*6,r=11+i*4.4,o=(0.62-i*0.027).toFixed(2);p+=`<circle class="puff" cx="${cx}" cy="${cy}" r="${r}" opacity="${o}" style="animation-delay:${(-i*0.45).toFixed(2)}s"/>`;}
