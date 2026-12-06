@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convironment LLC</title>
+<meta name="description" content="Convironment LLC provides instructor-led air quality training on volatile organic compounds and their controls, and air dispersion modeling of hydrogen sulfide and odor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE    professional services site, calm and technical, an occasion page done with a consultant's restraint
+   IDEA     a dispersion model run: a stack, a plume carried downwind, concentration isopleths on a site plan
+   PICTURE  full-width illustrated sky with a facility stack and its plume drifting over homes; a plan-view isopleth map in the modeling section
+   COLOUR   committed sky blue field, white ground, deep atmosphere navy-teal for contact; isopleth scale yellow > orange > red as accents
+   TYPE     Archivo 800 display + Source Sans 3 text
+   LAYOUT   title across the top of the blue band with the scene beneath it, bleeding edge to edge; sections below in two columns, stacking under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b161e);--ink:light-dark(#0d1d29,#e6eef4);--mute:light-dark(#4a5d6d,#a5b8c7);--sky:light-dark(#2b7cc4,#123b5f);--sky2:light-dark(#5aa3df,#1d5585);--deep:light-dark(#0c2e45,#06141d);--panel:light-dark(#f1f6fa,#12222d);--line:light-dark(#d6e2eb,#22394a);--hot:#e4572e;--warm:#f39b33;--sun:#f7cd4b;--red:#b5262c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 14px}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px "Source Sans 3",sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit}
+.btn.solid{background:var(--hot);border-color:var(--hot);color:#fff}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--sky);color:#fff;padding:10px max(5vw,16px);border-bottom:1px solid color-mix(in srgb,#fff 18%,transparent)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px Archivo,sans-serif;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:34px;height:34px;flex:none}
+.nav ul{display:flex;flex-wrap:wrap;gap:2px 4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:16px}
+.nav ul a:hover{background:color-mix(in srgb,#fff 16%,transparent)}
+@media(max-width:600px){.nav{position:static}.nav ul a{padding:8px 9px;font-size:15px}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Convironment home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="12" width="5" height="18" rx="1" fill="#fff"/><circle cx="14" cy="10" r="4" fill="#fff" opacity=".9"/><circle cx="21" cy="8" r="5.5" fill="#fff" opacity=".7"/><circle cx="29" cy="7" r="5" fill="#fff" opacity=".45"/><rect x="2" y="29" width="30" height="3" rx="1.5" fill="#fff"/></svg>
+      Convironment
+    </a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#modeling">Air Dispersion Modeling</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<style>
+.hero{background:linear-gradient(var(--sky) 0%,var(--sky) 45%,var(--sky2) 100%);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px) 0;position:relative}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:800;max-width:15ch}
+.hero .lead{color:#fff;opacity:.92;margin-top:18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .cta .btn:not(.solid){color:#fff}
+.scene{display:block;width:100%;height:clamp(220px,30vw,380px);margin-top:clamp(12px,3vw,32px)}
+.scene .far{fill:color-mix(in srgb,var(--sky2) 70%,#fff)}
+.scene .mid{fill:color-mix(in srgb,var(--sky) 72%,#0c2e45)}
+.scene .gnd{fill:var(--deep)}
+.scene .bld{fill:color-mix(in srgb,var(--deep) 80%,#fff)}
+.scene .win{fill:var(--sun);opacity:.85}
+.scene .home{fill:color-mix(in srgb,var(--deep) 55%,#fff)}
+.scene .roof{fill:color-mix(in srgb,var(--deep) 75%,#000)}
+.puff{fill:#fff;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(14px)}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Air quality training and dispersion modeling</h1>
+    <p class="lead">Convironment LLC helps air quality professionals understand industrial emissions, evaluate pollution controls, and assess how emissions disperse downwind. Explore our instructor-led courses, read about our wastewater odor modeling work, or inquire about CivilQuest.</p>
+    <div class="cta">
+      <a class="btn solid" href="#contact" data-inq="Request a course">Request training</a>
+      <a class="btn" href="#contact" data-inq="Discuss a modeling project">Discuss a modeling project</a>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-label="Illustration of an industrial stack whose plume drifts downwind over homes" role="img">
+    <defs>
+      <g id="house"><rect x="0" y="14" width="34" height="24" class="home"/><path d="M-4 16 L17 0 L38 16 Z" class="roof"/><rect x="13" y="24" width="8" height="14" class="roof"/></g>
+    </defs>
+    <path class="far" d="M0 300 C120 262 230 270 340 285 C470 302 560 250 700 258 C840 266 930 292 1050 276 C1120 268 1170 270 1200 274 L1200 380 L0 380Z"/>
+    <path class="mid" d="M0 322 C160 300 300 312 460 318 C640 325 760 298 920 304 C1040 309 1130 300 1200 302 L1200 380 L0 380Z"/>
+    <g id="plume"></g>
+    <rect class="bld" x="120" y="272" width="170" height="64"/>
+    <rect class="bld" x="150" y="252" width="70" height="24"/>
+    <g class="win"><rect x="134" y="288" width="16" height="10"/><rect x="160" y="288" width="16" height="10"/><rect x="186" y="288" width="16" height="10"/><rect x="250" y="288" width="16" height="10"/></g>
+    <rect class="bld" x="232" y="132" width="22" height="160"/>
+    <rect x="230" y="132" width="26" height="12" fill="#e4572e"/><rect x="230" y="156" width="26" height="10" fill="#e4572e"/>
+    <path class="gnd" d="M0 336 L1200 336 L1200 380 L0 380Z"/>
+    <use href="#house" x="640" y="298"/><use href="#house" x="700" y="298"/><use href="#house" x="820" y="298"/><use href="#house" x="960" y="298"/><use href="#house" x="1020" y="298"/><use href="#house" x="1110" y="298"/>
+  </svg>
+</section>
+
+<style>
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.course{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column}
+.code{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tag{font:700 14px "Source Sans 3",sans-serif;padding:4px 12px;border-radius:999px;background:var(--sky);color:#fff;white-space:nowrap}
+.tag.alt{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.course h3{margin-bottom:12px}
+.course p{color:var(--ink)}
+.days{list-style:none;padding:0;margin:4px 0 18px;display:grid;gap:8px;font-size:15.5px}
+.days li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px}
+.days b{color:var(--hot);white-space:nowrap}
+.course .meta a{color:var(--ink);font-weight:600}
+.course .meta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.ask{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:24px clamp(20px,3vw,34px);border-radius:18px;background:var(--sky);color:#fff}
+.ask p{margin:0;max-width:70ch}
+.ask .btn{color:#fff}
+@media(max-width:760px){.courses{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="courses">
+  <div class="wrap">
+    <h2>Courses</h2>
+    <p class="lead" style="margin-top:12px">Instructor-led training on volatile organic compounds, from where they come from to the equipment that controls them. Delivered online or in person.</p>
+    <div class="courses">
+      <article class="course">
+        <div class="code"><span class="tag">TOXC 331</span><span class="tag alt">Four days</span><span class="tag alt">Formerly APTI 482</span></div>
+        <h3>Sources and Controls of Volatile Organic Air Pollutants</h3>
+        <p>Where do volatile organic compounds come from, how are they measured, and which controls suit each source? This four-day course follows VOCs from industrial processes to atmospheric reactions and control decisions.</p>
+        <p>Participants work through emissions calculations and examples from surface coating, printing, petroleum refining and storage, degreasing, and dry cleaning.</p>
+        <ol class="days">
+          <li><b>Day 1</b><span>Introductions and pre-test, national emissions, regulatory approach, review of organic chemistry</span></li>
+          <li><b>Day 2</b><span>Ozone and photochemical smog formation, properties of organic vapor, source measurement, conversions and problem solving, surface coating processes</span></li>
+          <li><b>Day 3</b><span>Graphic arts processes, coating problem solving, the petroleum industry, refining, product storage and distribution</span></li>
+          <li><b>Day 4</b><span>Degreasing, dry cleaning, liquid asphalt, VOC control, post-test and course evaluation</span></li>
+        </ol>
+        <p class="meta">Designed for air agency staff.</p>
+      </article>
+      <article class="course">
+        <div class="code"><span class="tag">PERM 140</span><span class="tag alt">One day</span><span class="tag alt">Formerly NACT 284</span></div>
+        <h3>Volatile Organic Compound Control Devices</h3>
+        <p>A one-day course for those who evaluate control equipment. Topics include capture efficiency, thermal and catalytic oxidation, carbon adsorption, condensation, and flaring.</p>
+        <p>Participants examine how operating conditions, monitoring data, and maintenance affect control performance.</p>
+        <p class="meta">For engineers, operators, inspectors, and air program staff. Delivered online for LADCO on August 20, 2026. <a href="https://www.ladco.org/training-voc-control-devices-online/">Course listing (LADCO)</a></p>
+      </article>
+    </div>
+    <div class="ask">
+      <p><strong>Request training.</strong> Tell us which course interests you, who will attend, the approximate group size, and your preferred dates and format.</p>
+      <a class="btn" href="#contact" data-inq="Request a course">Request a course</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.record{background:var(--panel);border-block:1px solid var(--line)}
+.rgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.big{font:800 clamp(64px,9vw,112px)/1 Archivo,sans-serif;letter-spacing:-.04em;color:var(--sky)}
+:root[data-theme=dark] .big{color:var(--sky2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--sky2)}}
+.record h2{margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:0 10px 10px;border-bottom:2px solid var(--ink)}
+td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;width:3.5em}
+.barc{width:38%}
+.bar{height:14px;border-radius:7px;background:var(--hot)}
+.note{margin-top:18px;font-size:16px;color:var(--mute)}
+@media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}.barc{display:none}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:10px 6px}}
+</style>
+<section class="band record" aria-labelledby="rec-h">
+  <div class="wrap rgrid">
+    <div>
+      <div class="big">124</div>
+      <h2 id="rec-h">participant attendances across four TOXC 331 offerings</h2>
+      <p class="lead">Delivered for the Lake Michigan Air Directors Consortium (LADCO) to government air agency audiences, both virtually and in person.</p>
+    </div>
+    <div>
+      <div class="scroll" style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Offering</th><th>Course</th><th>Format</th><th class="barc" aria-hidden="true"></th><th style="text-align:right">Participants</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="note">All offerings hosted by LADCO. Public record: <a href="https://www.ladco.org/training-voc-control-devices-online/">PERM 140 listing, August 2026</a>.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
+.facts{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:12px}
+.facts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:baseline}
+.facts b{font:700 15px "Source Sans 3",sans-serif;color:#fff;background:var(--deep);padding:2px 10px;border-radius:6px;white-space:nowrap}
+:root[data-theme=dark] .facts b{background:var(--sky)}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.map svg{display:block;width:100%;height:auto}
+.map .grid{stroke:var(--line);stroke-width:1}
+.map .rd{stroke:color-mix(in srgb,var(--mute) 45%,transparent);stroke-width:7;fill:none;stroke-linecap:round}
+.map .rec{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
+.map .src{fill:var(--ink)}
+.map .wind{stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.scale{width:96px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--sun),var(--warm),var(--hot),var(--red))}
+.dot{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink)}.dot.s{background:var(--ink);border-radius:2px}
+.small{font-size:14px;color:var(--mute);margin:10px 4px 0}
+.mcta{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.mcta p{margin-bottom:14px}
+@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="modeling">
+  <div class="wrap mgrid">
+    <div>
+      <h2>Air Dispersion Modeling</h2>
+      <h3 style="margin:18px 0 12px;color:var(--mute);font-weight:600">Hydrogen sulfide and odor from wastewater facilities</h3>
+      <p>Where could emissions from an odor control system affect downwind locations? Convironment uses air dispersion modeling to investigate that question.</p>
+      <p>In a 2026 wastewater treatment plant study, the company assessed hydrogen sulfide and H₂S-equivalent odor using AERMOD and five years of meteorological data processed with AERMET.</p>
+      <ul class="facts">
+        <li><b>Pollutants</b><span>Hydrogen sulfide and H₂S-equivalent odor</span></li>
+        <li><b>Model</b><span>AERMOD, the U.S. EPA preferred regulatory dispersion model</span></li>
+        <li><b>Weather</b><span>Five years of meteorological data processed with AERMET</span></li>
+      </ul>
+      <div class="mcta">
+        <p><strong>Discuss a modeling project.</strong> Tell us where the facility is located, which emission sources or pollutants are of interest, and what decision the study needs to inform.</p>
+        <a class="btn solid" href="#contact" data-inq="Discuss a modeling project">Discuss a modeling project</a>
+      </div>
+    </div>
+    <figure style="margin:0">
+      <div class="map">
+        <svg viewBox="0 0 600 400" role="img" aria-label="Illustrative plan view of concentration contours stretching downwind from a source, with nearby receptor points">
+          <g id="gridlines"></g>
+          <path class="rd" d="M-10 330 C140 300 260 352 380 318 S560 262 620 270"/>
+          <path class="rd" d="M420 -10 C430 120 400 220 450 410"/>
+          <g transform="rotate(-9 108 214)">
+            <ellipse cx="318" cy="214" rx="236" ry="98" fill="#f7cd4b" fill-opacity=".55" stroke="#d9a520"/>
+            <ellipse cx="258" cy="214" rx="170" ry="66" fill="#f39b33" fill-opacity=".7" stroke="#cf7a14"/>
+            <ellipse cx="200" cy="214" rx="108" ry="40" fill="#e4572e" fill-opacity=".8" stroke="#b83c18"/>
+            <ellipse cx="150" cy="214" rx="52" ry="19" fill="#b5262c" fill-opacity=".9"/>
+          </g>
+          <rect class="src" x="98" y="204" width="20" height="20" rx="3"/>
+          <g id="recs"></g>
+          <path class="wind" d="M40 52 H118 M104 40 L120 52 L104 64"/>
+        </svg>
+        <div class="legend">
+          <span><i class="scale"></i>Lower to higher modeled concentration</span>
+          <span><i class="dot s"></i>Source</span>
+          <span><i class="dot"></i>Receptor</span>
+          <span>→ Prevailing wind</span>
+        </div>
+      </div>
+      <figcaption class="small">Illustration only. It does not show results from a client study.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.duo{background:var(--panel);border-block:1px solid var(--line)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
+.app{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,32px)}
+.app .icon{width:56px;height:56px;border-radius:14px;background:var(--sky);display:grid;place-items:center;margin-bottom:16px}
+.get{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center}
+.qrbox{background:#fff;border-radius:12px;padding:8px;border:1px solid var(--line)}
+.qr{display:block;width:100%;height:auto}
+.getl{display:grid;gap:10px;justify-items:start}
+.getl small{font-size:14px;color:var(--mute)}
+@media(max-width:400px){.get{grid-template-columns:minmax(0,1fr)}.qrbox{width:150px}}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.pillars div{border-top:3px solid var(--sky);padding-top:12px}
+.pillars h3{font-size:18px;margin-bottom:6px}
+.pillars p{font-size:16px;color:var(--mute);margin:0}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pillars{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band duo">
+  <div class="wrap dgrid">
+    <div id="apps">
+      <h2 style="margin-bottom:20px">Apps</h2>
+      <div class="app">
+        <div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 24 L12 10 L17 18 L21 12 L27 24Z" fill="#fff"/><circle cx="22" cy="7" r="3" fill="#f7cd4b"/></svg></div>
+        <h3>CivilQuest</h3>
+        <p style="margin:10px 0 18px">Game-based practice for civil and environmental engineering students: short design challenges, starting with an Air Quality Engineering course. Available now on Android.</p>
+        <div class="get">
+          <div class="qrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="qr" role="img" aria-label="QR code linking to CivilQuest on Google Play"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#0d1d29" d="M2 2.5h7m1 0h1m4 0h1m1 0h1m1 0h1m1 0h4m3 0h1m3 0h7m-37 1h1m5 0h1m1 0h4m1 0h2m2 0h3m1 0h1m8 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h2m6 0h1m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h5m3 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m2 0h2m2 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h2m1 0h3m8 0h1m2 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h2m1 0h4m2 0h1m1 0h1m1 0h2m-29 1h1m2 0h8m2 0h3m3 0h1m3 0h2m1 0h1m1 0h2m2 0h1m1 0h3m-37 1h1m1 0h2m1 0h1m1 0h3m3 0h1m2 0h3m4 0h1m2 0h2m3 0h5m-36 1h1m4 0h3m4 0h5m2 0h7m1 0h5m1 0h1m2 0h1m-37 1h1m3 0h2m1 0h4m2 0h1m2 0h2m1 0h2m1 0h1m3 0h2m1 0h2m3 0h3m-35 1h2m2 0h2m3 0h1m1 0h1m1 0h1m7 0h2m3 0h1m1 0h1m5 0h1m-33 1h2m5 0h1m1 0h1m1 0h2m1 0h1m4 0h6m3 0h2m-32 1h1m3 0h3m2 0h3m1 0h2m1 0h2m1 0h2m2 0h3m1 0h1m2 0h5m-37 1h3m2 0h1m2 0h1m1 0h3m1 0h1m5 0h1m6 0h1m1 0h1m1 0h1m1 0h4m-36 1h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h2m-35 1h4m2 0h2m1 0h1m1 0h3m2 0h1m3 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-34 1h4m1 0h2m2 0h2m2 0h1m2 0h2m1 0h2m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m-37 1h3m1 0h1m4 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h4m2 0h1m2 0h1m2 0h1m-37 1h1m1 0h1m1 0h3m2 0h2m3 0h1m1 0h2m1 0h2m2 0h2m1 0h8m-32 1h1m2 0h1m2 0h1m1 0h1m3 0h2m1 0h3m3 0h1m1 0h3m4 0h1m1 0h1m-32 1h6m3 0h1m2 0h2m4 0h3m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m-37 1h1m3 0h2m4 0h1m1 0h3m1 0h1m1 0h1m8 0h1m1 0h1m1 0h4m-34 1h1m1 0h1m2 0h1m3 0h1m1 0h2m3 0h1m1 0h2m3 0h1m5 0h2m-32 1h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m3 0h3m2 0h1m1 0h1m1 0h3m1 0h2m-33 1h2m2 0h3m1 0h1m1 0h2m2 0h2m3 0h1m2 0h1m2 0h3m2 0h1m4 0h2m-37 1h1m1 0h2m5 0h1m1 0h2m1 0h1m1 0h1m5 0h3m3 0h4m1 0h4m-37 1h1m1 0h2m1 0h4m1 0h2m2 0h2m4 0h1m1 0h5m1 0h8m-28 1h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m5 0h1m3 0h1m1 0h1m-35 1h7m1 0h2m2 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m-37 1h1m5 0h1m1 0h3m1 0h2m8 0h5m1 0h1m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h1m3 0h1m2 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m7 0h1m3 0h1m1 0h6m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m3 0h5m1 0h2m3 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m2 0h1m3 0h1m1 0h1m1 0h3m10 0h1m1 0h5m-37 1h7m1 0h1m2 0h1m4 0h1m2 0h2m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h1"/></svg>
+</div>
+          <div class="getl">
+            <a class="btn solid" href="https://play.google.com/store/apps/details?id=com.convironment.civilquest">Get it on Google Play</a>
+            <small>Scan with your phone's camera to open the Play Store listing.</small>
+            <a class="btn" href="#contact" data-inq="Ask about CivilQuest">Ask about CivilQuest</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="about">
+      <h2 style="margin-bottom:20px">About</h2>
+      <p class="lead" style="color:var(--ink)">Convironment LLC is an air quality training and consulting firm. We help agencies, engineers, and facility teams understand where emissions come from, how they are controlled, and where they travel once released.</p>
+      <div class="pillars">
+        <div><h3>Permitting and regulation</h3><p>Experience in air quality permitting and regulatory work.</p></div>
+        <div><h3>Research</h3><p>A background in environmental engineering research.</p></div>
+        <div><h3>Industrial controls</h3><p>Hands-on work in industrial air pollution control.</p></div>
+      </div>
+      <p style="margin-top:22px">We have taught government air agency audiences online and in person.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--deep);color:#e9f1f6}
+.cgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:start}
+.contact h2{color:#fff}
+.contact .lead{color:#b9cad7;margin-top:14px}
+.ways{display:grid;gap:14px;margin-top:28px}
+.way{display:grid;gap:2px;padding:16px 18px;border-radius:14px;background:color-mix(in srgb,#fff 7%,transparent);border:1px solid color-mix(in srgb,#fff 14%,transparent);text-decoration:none}
+.way small{font-size:14px;color:#9fb4c4}
+.way strong{font-size:20px;color:#fff;overflow-wrap:anywhere}
+form{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:grid;gap:6px}.f.w{grid-column:1/-1}
+label{font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Source Sans 3",sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);width:100%}
+textarea{min-height:140px;resize:vertical}
+form .btn{justify-self:start}
+.status{grid-column:1/-1;margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Contact Convironment LLC</h2>
+      <p class="lead">Request a course, discuss a modeling project, or ask about CivilQuest.</p>
+      <div class="ways">
+        <a class="way" href="mailto:info@convironment.com"><small>Email</small><strong>info@convironment.com</strong></a>
+        <a class="way" href="tel:+15138075077"><small>Phone</small><strong>+1 (513) 807-5077</strong></a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="org">Organization</label><input id="org" name="org" autocomplete="organization"></div>
+      <div class="f"><label for="inq">Inquiry type</label>
+        <select id="inq" name="inq"><option>Request a course</option><option>Discuss a modeling project</option><option>Ask about CivilQuest</option><option>Other</option></select></div>
+      <div class="f w"><label for="msg">Message *</label><textarea id="msg" name="msg" required placeholder="Course or project, attendees or facility location, preferred dates and format"></textarea></div>
+      <button class="btn solid" type="submit">Send inquiry</button>
+      <p class="status" id="status" aria-live="polite">Your email app will open with the message ready to send to info@convironment.com.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#9fb4c4;border-top:1px solid color-mix(in srgb,#fff 12%,transparent);padding:22px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer a{color:#e9f1f6;text-decoration:none}
+</style>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Convironment LLC</span>
+    <span><a href="mailto:info@convironment.com">info@convironment.com</a> · <a href="tel:+15138075077">+1 (513) 807-5077</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const rows=[["December 2022","TOXC 331","Virtual",44],["May–June 2023","TOXC 331","Louisville, Kentucky, in person",17],["February 2024","TOXC 331","Virtual",25],["May–June 2025","TOXC 331","Virtual",38],["August 20, 2026","PERM 140","Online",null]];
+  const max=Math.max(...rows.map(r=>r[3]||0));
+  document.getElementById('rows').innerHTML=rows.map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td style="white-space:nowrap;font-weight:600">${r[1]}</td><td>${r[2]}</td><td class="barc" aria-hidden="true">${r[3]?`<div class="bar" style="width:${r[3]/max*100}%"></div>`:''}</td><td class="n">${r[3]??'–'}</td></tr>`).join('');
+
+  const pl=document.getElementById('plume');let p='';
+  for(let i=0;i<20;i++){const cx=246+i*50,cy=118-i*3.2+Math.sin(i*1.3)*6,r=11+i*4.4,o=(0.62-i*0.027).toFixed(2);p+=`<circle class="puff" cx="${cx}" cy="${cy}" r="${r}" opacity="${o}" style="animation-delay:${(-i*0.45).toFixed(2)}s"/>`;}
+  pl.innerHTML=p;
+
+  let g='';for(let x=40;x<600;x+=40)g+=`<line class="grid" x1="${x}" y1="0" x2="${x}" y2="400"/>`;for(let y=40;y<400;y+=40)g+=`<line class="grid" x1="0" y1="${y}" x2="600" y2="${y}"/>`;
+  document.getElementById('gridlines').innerHTML=g;
+  document.getElementById('recs').innerHTML=[[300,120],[470,150],[520,260],[360,300],[230,330],[160,110]].map(a=>`<circle class="rec" cx="${a[0]}" cy="${a[1]}" r="7"/>`).join('');
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  const sel=document.getElementById('inq');
+  document.querySelectorAll('[data-inq]').forEach(a=>a.addEventListener('click',()=>{sel.value=a.dataset.inq;}));
+
+  const f=document.getElementById('form'),st=document.getElementById('status');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();
+    if(!v('name')||!v('email')||!v('msg')){st.textContent='Please fill in your name, email, and message.';return;}
+    const body=`Name: ${v('name')}\nEmail: ${v('email')}\nOrganization: ${v('org')||'-'}\nInquiry: ${sel.value}\n\n${v('msg')}`;
+    const url=`mailto:info@convironment.com?subject=${encodeURIComponent(sel.value+' - '+v('name'))}&body=${encodeURIComponent(body)}`;
+    window.location.href=url;
+    st.textContent='Your email app should open with the message ready. If it does not, email info@convironment.com directly.';
+  });
+}
+</script>
+</body>
+</html>
